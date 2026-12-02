@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "id": "vmknolle.superclip-2026",
+  "icon": "icon.png",
+  "name": "Real ERS 2026",
+  "version": "1.0.4",
+  "author": "vmknolle",
+  "description": "Real 2026 ERS for the stock 2026 cars (player and AI): FIA deploy curve, 250 kW / Boost rules, recharge limits, super clipping on 18 real clip zones. ICE untouched, no game files changed. Test prototype.",
+  "category": "utility",
+  "license": "Proprietary (see LICENSE)",
+  "kind": [
+    "native"
+  ],
+  "compat": {
+    "game": "f1_25",
+    "game_builds": [],
+    "launcher": ">=1.10.7",
+    "platforms": [
+      "steam"
+    ]
+  },
+  "options": [
+    {
+      "id": "enabled",
+      "type": "toggle",
+      "label": "Super clipping + real ERS",
+      "description": "Real 2026 battery system and super clipping.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "real_ers",
+      "type": "toggle",
+      "label": "Real 2026 battery system",
+      "description": "Deploy on the FIA curve rationed by the battery, 250 kW / Boost rules, recharge limits per track.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "soc_floor",
+      "type": "slider",
+      "label": "Medium: keep battery above (%)",
+      "description": "In Medium mode the deploy fades out below this charge (Hotlap: 0).",
+      "default": 10,
+      "binds": "native",
+      "min": 0,
+      "max": 50,
+      "step": 5
+    },
+    {
+      "id": "power_kw",
+      "type": "slider",
+      "label": "Clip power (kW)",
+      "description": "FIA C5.2.7: up to 350 kW.",
+      "default": 350,
+      "binds": "native",
+      "min": 50,
+      "max": 350,
+      "step": 10
+    },
+    {
+      "id": "start_kmh",
+      "type": "slider",
+      "label": "Min speed (km/h)",
+      "description": "No clipping below this speed.",
+      "default": 150,
+      "binds": "native",
+      "min": 80,
+      "max": 340,
+      "step": 5
+    },
+    {
+      "id": "real_data",
+      "type": "toggle",
+      "label": "Real 2026 clip zones",
+      "description": "Use the clip zones measured in the real 2026 races (18 tracks).",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "clip_m",
+      "type": "slider",
+      "label": "Clip distance, other tracks (m)",
+      "description": "Tracks without real data: clipping over the last metres before the braking point of a long straight.",
+      "default": 150,
+      "binds": "native",
+      "min": 50,
+      "max": 1500,
+      "step": 50
+    },
+    {
+      "id": "lead_ms",
+      "type": "slider",
+      "label": "Lead (ms)",
+      "description": "The MGU-K starts reducing this long before the clip zone (FIA step, 1 s hold and ramp take time).",
+      "default": 1500,
+      "binds": "native",
+      "min": 0,
+      "max": 4000,
+      "step": 100
+    },
+    {
+      "id": "straight_m",
+      "type": "slider",
+      "label": "Long straight from (m)",
+      "description": "Only full-throttle runs at least this long count as long straights.",
+      "default": 700,
+      "binds": "native",
+      "min": 200,
+      "max": 2000,
+      "step": 50
+    },
+    {
+      "id": "soc_max",
+      "type": "slider",
+      "label": "Battery below (%)",
+      "description": "Clip only while the battery is below this (100 = until full).",
+      "default": 100,
+      "binds": "native",
+      "min": 10,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "id": "step_kw",
+      "type": "slider",
+      "label": "First step (kW)",
+      "description": "FIA C5.12.4: the first drop is at most 150 kW and is held 1 s.",
+      "default": 150,
+      "binds": "native",
+      "min": 0,
+      "max": 350,
+      "step": 10
+    },
+    {
+      "id": "ramp_kw_s",
+      "type": "slider",
+      "label": "Ramp (kW/s)",
+      "description": "FIA C5.12.6: 100 kW per s (50 at events with long power-limited distance).",
+      "default": 100,
+      "binds": "native",
+      "min": 25,
+      "max": 2000,
+      "step": 25
+    },
+    {
+      "id": "ai",
+      "type": "toggle",
+      "label": "AI clips",
+      "description": "AI cars clip too.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "player",
+      "type": "toggle",
+      "label": "Player clips",
+      "description": "Your car clips.",
+      "default": true,
+      "binds": "native"
+    },
+    {
+      "id": "verbose",
+      "type": "toggle",
+      "label": "Log",
+      "description": "Writes clip counts and harvested energy every 10 s to swofty/loader.log.",
+      "default": true,
+      "binds": "native"
+    }
+  ],
+  "operations": {
+    "native": [
+      {
+        "dll": "native/superclip.dll"
+      }
+    ]
+  }
+}
